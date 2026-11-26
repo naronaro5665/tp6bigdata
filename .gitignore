@@ -1,0 +1,20 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Spark checkpoints
+checkpoint/
+spark-warehouse/
+metastore_db/
+
+# Logs and temporary files
+*.log
+README.md.save
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env

@@ -1,0 +1,50 @@
+
+services:
+  jobmanager:
+    build:
+      context: .
+      dockerfile: Dockerfile.flink
+    image: tp06-flink:1.20.5
+    container_name: tp06-flink-jobmanager
+    command: jobmanager
+    ports:
+      - "8081:8081"
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+    networks:
+      - kafka-network
+
+  taskmanager:
+    build:
+      context: .
+      dockerfile: Dockerfile.flink
+    image: tp06-flink:1.20.5
+    container_name: tp06-flink-taskmanager
+    command: taskmanager
+    depends_on:
+      - jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+    networks:
+      - kafka-network
+
+  sql-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.flink
+    image: tp06-flink:1.20.5
+    container_name: tp06-flink-sql-client
+    command: sleep infinity
+    depends_on:
+      - jobmanager
+      - taskmanager
+    networks:
+      - kafka-network
+
+networks:
+  kafka-network:
+    external: true
+    name: tp05-kafka_default
